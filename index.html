@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>JustGlo — Justin &amp; Gloria&apos;s Budget</title>
+    <link rel="icon" type="image/png" href="/assets/son-heart-icon.png?v=2" />
+    <meta name="description" content="Shared household tracker for Justin &amp; Gloria with real-time cloud sync, automatic bank statement parsing, cash expense logging, and monthly in, out, and net cash flow." />
+    <meta property="og:title" content="JustGlo — Justin &amp; Gloria&apos;s Budget" />
+    <meta property="og:description" content="Shared household tracker for Justin &amp; Gloria with real-time cloud sync, automatic bank statement parsing, cash expense logging, and monthly in, out, and net cash flow." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('justglo_theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

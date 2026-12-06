@@ -1,0 +1,6 @@
+{
+  "name": "HearthLedger",
+  "description": "Shared household budget tracker for couples with real-time cloud sync, automatic bank statement parsing, cash expense logging, and monthly budget alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

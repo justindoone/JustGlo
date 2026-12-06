@@ -1,0 +1,406 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user profile linking to the active shared household.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "activeHouseholdId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "activeHouseholdId", "createdAt", "updatedAt"]
+    },
+    "Household": {
+      "title": "Household",
+      "description": "Shared household budget workspace shared between partners.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of up to 5 authenticated member UIDs."
+        },
+        "memberEmails": {
+          "type": "array",
+          "description": "Bounded list of up to 5 verified partner email addresses."
+        },
+        "targetStartMonth": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "CAD", "EUR", "GBP", "AUD"],
+          "maxLength": 6
+        },
+        "iconDataUrl": {
+          "type": "string",
+          "maxLength": 80000,
+          "description": "Optional compressed square data URL for custom household app icon."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "ownerId", "memberUids", "memberEmails", "targetStartMonth", "currency", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "An income or expense transaction imported from a bank statement or logged as cash.",
+      "type": "object",
+      "properties": {
+        "householdId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "month": {
+          "type": "string",
+          "maxLength": 7,
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "merchant": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "rawDescription": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "amount": {
+          "type": "number"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income"],
+          "maxLength": 10
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["bank", "card", "cash"],
+          "maxLength": 10
+        },
+        "isRecurring": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "statementId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "addedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "addedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "householdId",
+        "date",
+        "month",
+        "merchant",
+        "rawDescription",
+        "amount",
+        "type",
+        "category",
+        "paymentMethod",
+        "isRecurring",
+        "notes",
+        "statementId",
+        "addedByUid",
+        "addedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BudgetCategory": {
+      "title": "BudgetCategory",
+      "description": "Monthly spending cap and alert threshold for an expense category.",
+      "type": "object",
+      "properties": {
+        "householdId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "monthlyLimit": {
+          "type": "number"
+        },
+        "alertThresholdPct": {
+          "type": "number"
+        },
+        "colorToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "updatedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "householdId",
+        "category",
+        "monthlyLimit",
+        "alertThresholdPct",
+        "colorToken",
+        "updatedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecurringRule": {
+      "title": "RecurringRule",
+      "description": "Learned merchant, restaurant, or recurring bill recognition rule.",
+      "type": "object",
+      "properties": {
+        "householdId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "merchantPattern": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "type": {
+          "type": "string",
+          "enum": ["expense", "income"],
+          "maxLength": 10
+        },
+        "expectedAmount": {
+          "type": "number"
+        },
+        "cadence": {
+          "type": "string",
+          "enum": ["monthly", "biweekly", "weekly", "frequent"],
+          "maxLength": 16
+        },
+        "isFixedBill": {
+          "type": "boolean"
+        },
+        "autoDetected": {
+          "type": "boolean"
+        },
+        "lastSeenDate": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "householdId",
+        "merchantPattern",
+        "displayName",
+        "category",
+        "type",
+        "expectedAmount",
+        "cadence",
+        "isFixedBill",
+        "autoDetected",
+        "lastSeenDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StatementUpload": {
+      "title": "StatementUpload",
+      "description": "Metadata record of an uploaded bank or card statement batch.",
+      "type": "object",
+      "properties": {
+        "householdId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "accountLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "periodLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "isBaseline": {
+          "type": "boolean"
+        },
+        "transactionCount": {
+          "type": "number"
+        },
+        "totalIncome": {
+          "type": "number"
+        },
+        "totalExpenses": {
+          "type": "number"
+        },
+        "uploadedByUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uploadedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "householdId",
+        "fileName",
+        "accountLabel",
+        "periodLabel",
+        "isBaseline",
+        "transactionCount",
+        "totalIncome",
+        "totalExpenses",
+        "uploadedByUid",
+        "uploadedByName",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile isolated to the authenticated owner."
+    },
+    "/households/{householdId}": {
+      "schema": { "$ref": "#/entities/Household" },
+      "description": "Shared household budget root document containing partner membership."
+    },
+    "/households/{householdId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Shared household income, statement, and cash transactions."
+    },
+    "/households/{householdId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/BudgetCategory" },
+      "description": "Shared monthly budget limits and alert thresholds per category."
+    },
+    "/households/{householdId}/recurringRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/RecurringRule" },
+      "description": "Learned merchant, restaurant, and recurring bill rules."
+    },
+    "/households/{householdId}/statements/{statementId}": {
+      "schema": { "$ref": "#/entities/StatementUpload" },
+      "description": "Uploaded bank statement batch history including 3-month baseline calibration."
+    }
+  }
+}

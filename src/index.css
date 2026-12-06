@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f5f4ef;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eeece4;
+  --bg-input: #faf9f6;
+  --bg-hover: rgba(22, 24, 29, 0.035);
+  --text-primary: #17191e;
+  --text-secondary: #525866;
+  --text-muted: #7e8594;
+  --border-subtle: rgba(23, 25, 30, 0.09);
+  --border-strong: rgba(23, 25, 30, 0.17);
+  --accent: #0f5e4d;
+  --accent-hover: #0b4a3d;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(15, 94, 77, 0.09);
+  --accent-text: #0d5b4a;
+  --positive: #0d6e54;
+  --negative: #c23b2b;
+  --negative-soft: rgba(194, 59, 43, 0.09);
+  --warning: #b45309;
+  --warning-soft: rgba(217, 119, 6, 0.1);
+  --warning-border: rgba(217, 119, 6, 0.28);
+  --chart-in-top: #158066;
+  --chart-in-bottom: #0f5e4d;
+  --chart-out-top: #64748b;
+  --chart-out-bottom: #475569;
+  --shadow-card: 0 1px 2px rgba(20, 22, 26, 0.04), 0 4px 14px rgba(20, 22, 26, 0.03);
+  --shadow-sheet: 0 20px 50px rgba(20, 22, 26, 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #121417;
+  --bg-surface: #191c21;
+  --bg-subtle: #22262d;
+  --bg-input: #14171c;
+  --bg-hover: rgba(255, 255, 255, 0.04);
+  --text-primary: #f1f3f5;
+  --text-secondary: #a1a8b5;
+  --text-muted: #707887;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #1d8a6f;
+  --accent-hover: #259e80;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(45, 190, 152, 0.14);
+  --accent-text: #3dd3a9;
+  --positive: #3dd3a9;
+  --negative: #f06e64;
+  --negative-soft: rgba(240, 110, 100, 0.12);
+  --warning: #f5b342;
+  --warning-soft: rgba(245, 179, 66, 0.1);
+  --warning-border: rgba(245, 179, 66, 0.28);
+  --chart-in-top: #3dd3a9;
+  --chart-in-bottom: #167a61;
+  --chart-out-top: #cbd5e1;
+  --chart-out-bottom: #64748b;
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-sheet: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified surface & form primitives */
+.jg-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  border-radius: 1rem;
+}
+
+.jg-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.875rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .jg-input {
+    min-height: 40px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+.jg-input::placeholder {
+  color: var(--text-muted);
+}
+
+.jg-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.jg-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-fg);
+  background-color: var(--accent);
+  border-radius: 0.75rem;
+  transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .jg-btn-primary {
+    min-height: 38px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8125rem;
+  }
+}
+
+.jg-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.jg-btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.jg-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.jg-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.625rem 0.95rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .jg-btn-secondary {
+    min-height: 38px;
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8125rem;
+  }
+}
+
+.jg-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+}
+
+.jg-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
